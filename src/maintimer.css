@@ -1,0 +1,158 @@
+.timer {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px;
+  margin-bottom:14px;
+  display:flex;flex-direction:column;align-items:center;padding:0 0 20px;
+}
+
+.timer h1{
+  font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--focus);
+}
+
+  
+.timer-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.time-wrapper {
+  position: relative;
+  width: 80px;
+  height: 60px;
+  font-size: 48px;
+  font-family: "Montserrat";
+}
+
+.time-wrapper .time {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translateY(0);
+  opacity: 1;
+  transition: all 0.2s;
+}
+
+.time-wrapper .time.up {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+.time-wrapper .time.down {
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.btn{
+  background-color: #eb3c27;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:40px;padding:0 18px;border-radius:10px;
+  font-size:14px;font-weight:580;border:1px solid transparent;
+  transition:transform .06s,filter .15s,background .15s;white-space:nowrap;
+
+}
+
+.btn:active{transform:scale(.985)}
+.btn svg{width:15px;height:15px}
+.btn-primary{background:var(--focus);color:#fff;box-shadow:var(--shadow-sm)}
+.btn:hover{filter:brightness(1.07)}
+.btn-primary.rest{background:var(--rest)}
+.btn-secondary{background:var(--panel-2);border-color:var(--border)}
+.btn-secondary:hover{background:color-mix(in srgb,var(--text) 8%,var(--panel-2))}
+.btn-danger{background:transparent;color:var(--focus);border-color:color-mix(in srgb,var(--focus) 35%,transparent)}
+.btn-danger:hover{background:color-mix(in srgb,var(--focus) 10%,transparent)}
+.btn-lg{height:46px;padding:0 24px;font-size:15px;border-radius:11px}
+.btn:disabled{opacity:.45;pointer-events:none}
+/* .btn and .chip both set `display`, which outranks the UA sheet's
+   [hidden]{display:none} — so hide them explicitly instead. */
+.btn[hidden]{display:none}
+.chip[hidden]{display:none}
+.link-btn{font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.link-btn:hover{color:var(--text)}
+
+.control{
+  gap:20px;
+  display: flex;
+}
+
+.control input{
+  background-color: white;
+         /* 光标颜色，换成和背景对比明显的颜色 */
+  color:black;                   /* 输入文字颜色 */
+            /* 背景色，按你的设计改 */
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 16px;
+}
+
+.tag {
+  position: relative;
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 2px solid black;
+  color: black;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+/* 鼠标移上去 */
+.tag:hover {
+  background: #f0f0f0;
+}
+
+/* 按下去的那一刻 */
+.tag:active {
+  transform: scale(0.95);
+}
+
+.tag-close {
+  position: absolute;          /* 脱离正常排版，贴到右上角 */
+  top: -6px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 50%;
+  background:grey;
+  color: #fff;
+  font-size: 12px;
+  line-height: 18px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.seperateLine{
+ border: none;
+  border-top: 1px solid #555;
+  margin: 16px 0;
+  width: 100%;
+}
+
+.timeSwapInput {
+  width: 80px;
+  padding: 4px 8px;
+  background: #fff;
+  color: #000;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  caret-color: red;
+}
+
+.timeSwapInput:focus {
+  outline: 2px solid grey;
+  outline-offset: 1px;
+}
+.timeSwapInput:focus::placeholder {
+  color: transparent;
+}
